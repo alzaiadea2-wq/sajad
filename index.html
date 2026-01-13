@@ -1,33 +1,37 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رسالة خاصة</title>
-    <style>
-        body { text-align: center; font-family: Arial; background-color: #ffe6e6; display: flex; flex-direction: column; justify-content: center; height: 100vh; overflow: hidden; }
-        h1 { color: #d63384; }
-        .buttons { margin-top: 50px; position: relative; }
-        button { padding: 15px 30px; font-size: 20px; cursor: pointer; border-radius: 10px; border: none; transition: 0.3s; }
-        #yesBtn { background-color: #ff4d4d; color: white; }
-        #noBtn { background-color: #888; color: white; position: absolute; }
-    </style>
-</head>
-<body>
-    <h1>بصراحة.. معجب بيج، تحبيني؟ 🥹</h1>
-    <div class="buttons">
-        <button id="yesBtn" onclick="alert('أدري بيج تحبيني! ❤️')">أي</button>
-        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">لا</button>
-    </div>
+<script>
+    let moveCount = 0;
 
-    <script>
-        function moveButton() {
-            const btn = document.getElementById('noBtn');
-            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
-            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
-            btn.style.left = x + 'px';
-            btn.style.top = y + 'px';
+    function moveButton() {
+        const btn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        
+        // حساب المسافات المتاحة في شاشة الـ S23 Ultra مالتها
+        const maxX = window.innerWidth - btn.offsetWidth;
+        const maxY = window.innerHeight - btn.offsetHeight;
+
+        // توليد إحداثيات جديدة عشوائية
+        let newX = Math.random() * maxX;
+        let newY = Math.random() * maxY;
+
+        // إضافة تأثير الـ Smooth الانتقالي
+        btn.style.transition = "all 0.2s ease"; 
+        btn.style.left = newX + 'px';
+        btn.style.top = newY + 'px';
+
+        moveCount++;
+
+        // حركة استراتيجية: كل ما تحاول تضغط "لا" أكثر، زر "اي" يكبر حجمه!
+        if (moveCount > 3) {
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 5) + "px";
+            yesBtn.style.padding = (currentSize + 2) + "px";
         }
-    </script>
-</body>
-</html>
+    }
+
+    function celebrate() {
+        document.body.innerHTML = 
+            <img class="gif" src="https://media.tenor.com/S6-y8vOey7UAAAAi/mocha-bear-hearts.gif">
+            <h1 style="color:#d63384">أدري بيج تحبيني! ❤️✨<br>واني هم أحبج كد الكون</h1>
+        ;
+    }
+</script>
